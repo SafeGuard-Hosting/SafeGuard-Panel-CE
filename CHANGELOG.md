@@ -10,6 +10,21 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+### Added
+- Hostname SSL: a "Issue with Let's Encrypt" button obtains a trusted
+  certificate for the panel hostname over HTTP-01, installs it for the panel,
+  webmail and the local mail server, and renews it automatically.
+- Site redirects can keep the rest of the path ("Keep the rest of the path"):
+  `/anything` under the From Path forwards to the same path under the To URL,
+  and a From Path of `/` forwards the whole site while Let's Encrypt
+  challenges stay local.
+
+### Fixed
+- Let's Encrypt certificates for domains could not be issued or renewed on
+  production servers (certbot ran without the privileges to write the
+  challenge or its own state); issuance now runs through the privileged worker.
+  The `www.` name is only requested when it resolves.
+
 ## [1.3.58] — 2026-11-30
 
 ### Changed
