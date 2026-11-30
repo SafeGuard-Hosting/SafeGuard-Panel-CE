@@ -34,6 +34,19 @@ page — the installer checks every download against them.
   12/13). EL 8 is deliberately not supported: its kernel predates the
   `openat2` syscall the worker's path jail is built on.
 
+### Added
+- Optional server components (#2, #4), off by default and offered in the
+  first-login setup wizard and under Owner → Modules:
+  - **App Hosting** installs Node.js 22, npm, Python 3, pip, Ruby and Bundler
+    so the App Manager can run Node.js, Python and Ruby applications.
+  - **Local mail server** (beta) installs Postfix, Dovecot, OpenDKIM and
+    Roundcube on the panel server: mailboxes and forwarders are managed in
+    the panel, DKIM keys are generated per domain and published in its DNS
+    zone, webmail runs on port 2096, and fail2ban/firewall rules are applied.
+    Autoresponders and spam filters are not yet applied by the local server.
+- Deleting an account now stops its running App Manager applications first and
+  removes its mail domains, mailboxes and DKIM keys from the mail server.
+- A permissive DMARC record is published for mail domains next to DKIM.
 ### Fixed
 - PHP version selection now works (#3): every site runs its own PHP-FPM
   instance on the version it selects (7.4 to 8.5 where installed), and the
