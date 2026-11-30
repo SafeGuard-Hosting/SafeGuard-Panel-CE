@@ -10,6 +10,8 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+## [1.3.59] — 2026-11-30
+
 ### Added
 - Hostname SSL: a "Issue with Let's Encrypt" button obtains a trusted
   certificate for the panel hostname over HTTP-01, installs it for the panel,
@@ -23,7 +25,10 @@ page — the installer checks every download against them.
 - Let's Encrypt certificates for domains could not be issued or renewed on
   production servers (certbot ran without the privileges to write the
   challenge or its own state); issuance now runs through the privileged worker.
-  The `www.` name is only requested when it resolves.
+  The `www.` name is only requested when it resolves, and a placeholder
+  contact address no longer aborts the order.
+- Removing a domain also removes its deployed certificate and the certbot
+  lineage, so a re-added domain starts clean.
 
 ## [1.3.58] — 2026-11-30
 
