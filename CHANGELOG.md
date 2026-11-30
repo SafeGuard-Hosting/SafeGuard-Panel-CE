@@ -10,6 +10,8 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+## [1.3.58] — 2026-11-30
+
 ### Changed
 - **Host firewall is now firewalld, managed by the panel.** The deny and allow
   lists on the Host Firewall page (formerly the CSF page) become firewalld
