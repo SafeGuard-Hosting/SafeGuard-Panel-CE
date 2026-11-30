@@ -10,6 +10,18 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+### Added
+- SSH and SFTP access for hosting accounts, off by default and enabled per
+  account (none / SFTP only / SFTP + jailed shell) on the account's edit form.
+  Access is key-based: the public keys an account adds on its SSH Keys page are
+  applied to the server by the panel, and the page shows how to connect. Every
+  session runs in a sandbox that sees only the account's own home directory,
+  a read-only system, its own processes and the database sockets; passwords,
+  tunnels and forwarding are refused, and sessions share the account's CPU,
+  memory and process limits. Requires the new "SSH & SFTP access" server
+  component (installs bubblewrap), offered in the setup wizard and under
+  Owner > Modules.
+
 ## [1.3.59] — 2026-11-30
 
 ### Added
