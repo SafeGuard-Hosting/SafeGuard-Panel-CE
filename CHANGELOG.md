@@ -10,6 +10,8 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+## [1.3.60] — 2026-11-30
+
 ### Added
 - SSH and SFTP access for hosting accounts, off by default and enabled per
   account (none / SFTP only / SFTP + jailed shell) on the account's edit form.
@@ -21,6 +23,10 @@ page — the installer checks every download against them.
   memory and process limits. Requires the new "SSH & SFTP access" server
   component (installs bubblewrap), offered in the setup wizard and under
   Owner > Modules.
+
+### Changed
+- Web UI: react-router updated to 7.18.7 (two moderate advisories in the
+  6.x line).
 
 ## [1.3.59] — 2026-11-30
 
