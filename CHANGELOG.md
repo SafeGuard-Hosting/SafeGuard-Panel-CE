@@ -35,6 +35,19 @@ page — the installer checks every download against them.
   `openat2` syscall the worker's path jail is built on.
 
 ### Fixed
+- PHP version selection now works (#3): every site runs its own PHP-FPM
+  instance on the version it selects (7.4 to 8.5 where installed), and the
+  per-site php.ini overrides (memory_limit, upload sizes, timezone, ...) are
+  applied. The owner's PHP Settings page shows which versions are actually
+  installed; sites keep their PHP across SSL changes and account reassignment.
+  Per-account CPU/memory/process limits now apply to all of an account's
+  sites together.
+- Installer: PHP 7.4 is installed alongside 8.0-8.5; the curl, bcmath, soap,
+  imagick, redis and apcu extensions come with every version; ionCube Loader
+  and SourceGuardian loaders are installed for every PHP version the vendors
+  support (`SAFEGUARD_PHP_LOADERS=0` to skip).
+- WordPress Toolkit: actions that need a finished WordPress setup (updates,
+  plugin/theme lists) now say so instead of failing with a raw wp-cli error.
 - Account backups failed on every production server ("permission denied" on
   the tenant home); the worker now creates and restores the archives.
 - PostgreSQL databases could not be created, listed or dropped on production
