@@ -10,6 +10,34 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+## [1.3.61] — 2026-12-07
+
+### Fixed
+- Let's Encrypt on a fresh server no longer fails when the first account's
+  contact address is a placeholder (example.com and other reserved domains):
+  the ACME account is registered without a contact instead, and a contact the
+  ACME server rejects is retried the same way.
+- Writing a file into a folder that did not exist yet (File Manager, API)
+  created the missing folders as root; they are now owned by the account.
+- App Manager: starting an app whose directory does not exist, or that exits
+  right after starting, is reported as failed with the reason instead of
+  "running", and a previously crashed app can be started again without the
+  unit staying wedged.
+
+- Deleting a hosting account now also drops the database and database user
+  that its WordPress installs provisioned; they used to outlive the account.
+
+### Changed
+- Installer: a server whose hostname is not fully qualified (common after a
+  cloud reinstall) is now given one — `SAFEGUARD_HOSTNAME=<fqdn>` if set,
+  otherwise the public IP's reverse DNS, otherwise a prompt that also works
+  under `curl | bash` — and the name is added to /etc/hosts. The panel's own
+  Let's Encrypt certificate needs it.
+- WordPress installs now finish WordPress's own setup: the site title, admin
+  user and admin email you enter are applied and the generated admin password
+  is shown once after the install, instead of leaving the site at the
+  first-run wizard.
+
 ## [1.3.60] — 2026-11-30
 
 ### Added
