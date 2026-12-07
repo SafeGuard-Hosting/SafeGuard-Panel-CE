@@ -10,6 +10,23 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+### Added
+- Staging environments are now real sites: each gets its own preview address
+  on the server's staging hostname, a copy of the WordPress database with the
+  site address rewritten, a password prompt (user `preview`, password shown
+  once) and a search-engine block. Sync and push move files and database in
+  both directions, with a backup of the live site before every push. Point a
+  wildcard DNS record for the staging hostname (Settings) at the server.
+- Password-protected directories now work: the web server asks for the
+  configured users before serving the folder, in both stack modes.
+- Staff can reset a user's two-step authentication from the Users page, and
+  a backup code is accepted when turning two-step authentication off.
+- "Site screenshots" server component: installs a headless browser so the
+  dashboard and toolkits show real previews instead of placeholders.
+
+### Fixed
+- The .htaccess / robots.txt / security.txt editor could not save on a server.
+
 ## [1.3.64] — 2026-12-07
 
 ### Fixed
