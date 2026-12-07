@@ -10,6 +10,35 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+## [1.3.63] — 2026-12-07
+
+### Added
+- WordPress and CMS installs in a subdirectory (`example.com/blog`) now get
+  their own pretty-permalink handling in both web server modes; the site's
+  configuration is refreshed whenever an install is added, cloned or removed.
+- Migration imports recognise and unpack Plesk's single-file backup export
+  (the nested `backup_user-data` archives and gzipped database dumps), suggest
+  an account name from the first domain, and reconnect every migrated
+  WordPress site to its restored database and register it with the toolkit.
+
+### Changed
+- "Live migration over SSH" is hidden until it really exists; the migration
+  wizard offers the backup upload, which is the supported route.
+
+### Fixed
+- Nginx + Apache mode: pretty permalinks now work (nginx hands every non-file
+  URL to Apache; Apache falls back to `index.php`), and switching modes also
+  regenerates subdomain sites.
+- WordPress clone and copy-data into a subdirectory of the same domain kept
+  the parent's site URL and returned 404; the clone now lands on its own URL
+  and gets WordPress's standard `.htaccess`. New installs on SSL domains use
+  an https site URL.
+- Sites created before 1.3.62 kept PHP's 2M upload limit: their PHP settings
+  are brought up to the hosting defaults on the next site change.
+- Migration restore wrote files as the panel user and could not populate a
+  hosting account's home on a real server; files now go through the system
+  worker and the target account is provisioned first.
+
 ## [1.3.62] — 2026-12-07
 
 ### Added
