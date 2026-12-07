@@ -10,6 +10,11 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+### Fixed
+- API: `POST /api/owner/updates/install` now runs the one-click update
+  pipeline (it used to answer "queued" without doing anything; the Updates
+  page was unaffected).
+
 ## [1.3.61] — 2026-12-07
 
 ### Fixed
