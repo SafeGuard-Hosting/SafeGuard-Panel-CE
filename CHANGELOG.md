@@ -10,6 +10,8 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+## [1.3.64] — 2026-12-07
+
 ### Fixed
 - Migration import: running an import without choosing components restored
   only the files (no domain, web configuration or database); database dumps
