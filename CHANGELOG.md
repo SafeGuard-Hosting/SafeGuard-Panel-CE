@@ -10,6 +10,16 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+### Fixed
+- Migration import: running an import without choosing components restored
+  only the files (no domain, web configuration or database); database dumps
+  never imported on a standard install; and the imported domain was recorded
+  at the account's default folder rather than the folder the web server
+  serves, so the File Manager and WordPress toolkit looked in the wrong place.
+  Content a backup kept elsewhere (a cPanel primary site, a custom Plesk
+  document root) is moved to the served folder. Re-running an import after a
+  partial one now completes instead of skipping the database.
+
 ## [1.3.63] — 2026-12-07
 
 ### Added
