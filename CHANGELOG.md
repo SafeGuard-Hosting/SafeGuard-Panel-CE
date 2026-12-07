@@ -10,7 +10,37 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+## [1.3.62] — 2026-12-07
+
+### Added
+- Web server stack mode "Nginx (front) + Apache (backend)" now really exists
+  (Owner > Web Server). nginx keeps ports 80/443, TLS and static files; every
+  PHP request and every pretty URL is handed to a per-site Apache vhost on the
+  loopback with `AllowOverride All`, so `.htaccess` rules written by WordPress
+  plugins work. Apache uses the same per-site PHP-FPM process as nginx, so the
+  PHP version and settings are identical in both modes. Switching regenerates
+  every site's configuration. "Apache only" was removed (it was never possible:
+  nginx owns the public ports); existing servers stay on "Nginx only" until
+  the owner opts in.
+- Subdomains are now real sites: creating one provisions its own document root
+  (`domains/<sub.domain>/public_html`) and web server configuration, and
+  deleting it, its parent domain or the account removes them. Subdomains
+  created before this release only had a DNS record — re-create them.
+
 ### Fixed
+- Media uploads: every site's PHP ran with PHP's stock limits (2 MB uploads,
+  30 s) and nginx's 1 MB request cap. Sites now default to 256 MB uploads and
+  request bodies, 256 MB memory, 300 s execution; a site's own PHP settings
+  still override these.
+- WordPress "Harden" no longer forces HTTPS on a site that has no certificate
+  (it redirected wp-login to an address nothing served); it disables XML-RPC
+  and says that HTTPS will be forced once a certificate is issued.
+- Cloning a WordPress site into a path under the same site, or copying a
+  folder into itself in the File Manager, no longer copies the copy
+  recursively until the disk is full.
+- Hotlink protection failed to apply when the site's own hostname was listed
+  among the allowed referrers (the web server rejected the duplicate); it is
+  now filtered out.
 - API: `POST /api/owner/updates/install` now runs the one-click update
   pipeline (it used to answer "queued" without doing anything; the Updates
   page was unaffected).
