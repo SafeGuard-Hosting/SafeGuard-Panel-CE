@@ -10,6 +10,8 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+## [1.3.69] — 2026-12-08
+
 ### Fixed
 - Migration: a backup downloaded from Plesk Obsidian (18.0.5x and later) was
   refused at upload. Such exports are a plain `.tar` holding zstd-compressed
