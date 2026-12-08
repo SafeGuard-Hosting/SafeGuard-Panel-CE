@@ -10,6 +10,8 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+## [1.3.65] — 2026-12-07
+
 ### Added
 - Staging environments are now real sites: each gets its own preview address
   on the server's staging hostname, a copy of the WordPress database with the
