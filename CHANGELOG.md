@@ -10,6 +10,15 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+### Fixed
+- Migration: a backup downloaded from Plesk Obsidian (18.0.5x and later) was
+  refused at upload. Such exports are a plain `.tar` holding zstd-compressed
+  members, keep the site's files at the top level and write the manifest
+  last; the importer now accepts `.tar`, reads zstd members, pre-reads the
+  manifest, restores the files under the right domain, attaches the database
+  dump to the database the manifest names, and suggests the Plesk system
+  user as the new account name.
+
 ## [1.3.68] — 2026-12-08
 
 ### Fixed
