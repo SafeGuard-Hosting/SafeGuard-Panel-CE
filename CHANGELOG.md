@@ -10,6 +10,8 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+## [1.3.66] — 2026-12-07
+
 ### Fixed
 - Staging environments could not be created on a real server: nginx
   rejected the long preview hostname with its default name-hash size. The
