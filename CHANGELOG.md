@@ -10,6 +10,21 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+### Added
+- Staging preview hosts get one wildcard certificate: Owner > Hostname SSL
+  now has a "Staging preview hosts" section to set the staging hostname and
+  issue a `*.<staging hostname>` certificate from Let's Encrypt (proven over
+  DNS with the Cloudflare integration's token) or install your own. It is
+  deployed to every staging/dev environment, new environments get https
+  preview addresses, and it renews automatically.
+
+### Fixed
+- A domain's wildcard certificate (DNS-01) ran certbot inside the panel
+  process and could not succeed on a real server; it now goes through the
+  privileged worker.
+- The default staging hostname was a vendor domain; it is now
+  `staging.<your server hostname>` until you set one.
+
 ## [1.3.69] — 2026-12-08
 
 ### Fixed
