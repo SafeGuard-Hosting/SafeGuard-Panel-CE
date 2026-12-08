@@ -10,6 +10,14 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+### Fixed
+- The nginx sizing drop-in introduced in 1.3.66 was only installed when a
+  site was created. Redirects, protected directories, hotlink rules, the
+  app proxy, the ACME challenge host and a panel certificate change on a
+  server that had not created a site since upgrading could still fail with
+  "could not build server_names_hash". It is now installed when the worker
+  starts and before every nginx configuration test.
+
 ## [1.3.66] — 2026-12-07
 
 ### Fixed
