@@ -10,6 +10,8 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+## [1.3.67] — 2026-12-08
+
 ### Fixed
 - The nginx sizing drop-in introduced in 1.3.66 was only installed when a
   site was created. Redirects, protected directories, hotlink rules, the
