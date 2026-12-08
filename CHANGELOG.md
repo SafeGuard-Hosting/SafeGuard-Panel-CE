@@ -23,6 +23,8 @@ page — the installer checks every download against them.
   created it under the caller's own account.
 - Adding a second redirect for the same path returned a server error
   instead of a clear "already exists".
+- Docker: the first container run from an image the server had not pulled
+  yet was recorded as "missing".
 
 ## [1.3.65] — 2026-12-07
 
