@@ -10,6 +10,8 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+## [1.3.68] — 2026-12-08
+
 ### Fixed
 - Website Builder: a publish path containing `..` or other unsafe characters
   was accepted when saving the project and only failed at publish time with a
