@@ -18,7 +18,20 @@ page — the installer checks every download against them.
   deployed to every staging/dev environment, new environments get https
   preview addresses, and it renews automatically.
 
+### Added
+- The panel is an installable web app: add it to a phone's home screen or
+  install it from the browser; it opens standalone, keeps its hashed
+  bundles cached and shows the white-label name and icon of the host.
+
 ### Fixed
+- Every theme now works on phones: the header keeps the brand and account
+  menu on screen, Plesk / DirectAdmin / ISPConfig get a navigation drawer,
+  the widget-board dashboard stacks its widgets, and an uploaded wordmark
+  no longer shows the panel name twice.
+- A rate limit or a restarting backend during page load no longer logs
+  the user out; only a rejected session does. The per-IP API limit is
+  raised from 100 to 300 requests a minute.
+- Dependency: `klauspost/compress` updated past GHSA-259r-337f-4rfw.
 - A domain's wildcard certificate (DNS-01) ran certbot inside the panel
   process and could not succeed on a real server; it now goes through the
   privileged worker.
