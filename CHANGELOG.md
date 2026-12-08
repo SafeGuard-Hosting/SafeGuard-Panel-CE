@@ -10,6 +10,12 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+### Fixed
+- Website Builder: a publish path containing `..` or other unsafe characters
+  was accepted when saving the project and only failed at publish time with a
+  generic error. It is now rejected when saved (nothing could ever be written
+  outside the account's home; the worker refused the traversal).
+
 ## [1.3.67] — 2026-12-08
 
 ### Fixed
