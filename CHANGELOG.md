@@ -10,6 +10,20 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+### Fixed
+- Staging environments could not be created on a real server: nginx
+  rejected the long preview hostname with its default name-hash size. The
+  panel now installs an nginx sizing drop-in before writing any site, and a
+  refused preview site no longer leaves a half-made pool and folder behind.
+- A single "protect this folder" request could freeze the whole panel
+  (every later request, logins included, waited until a restart).
+- Deleting a reseller account left its home directory, sites and PHP
+  pools on the server.
+- Adding a domain on behalf of another account (`owner_id`) silently
+  created it under the caller's own account.
+- Adding a second redirect for the same path returned a server error
+  instead of a clear "already exists".
+
 ## [1.3.65] — 2026-12-07
 
 ### Added
