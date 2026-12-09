@@ -13,6 +13,11 @@ page — the installer checks every download against them.
 ### Fixed
 - Connecting a subdomain (for example blog.example.com) to Cloudflare now
   finds the parent zone instead of failing with "no Cloudflare zone found".
+- Header controls now size themselves by the room each theme leaves rather
+  than by screen width: no more search box under the role switcher at tablet
+  widths, no Logout button past the edge in ISPConfig, DirectAdmin Standard's
+  category bar scrolls from its first item, and the file manager keeps only
+  the Name column on phones.
 
 ## [1.3.70] - 2026-12-08
 
