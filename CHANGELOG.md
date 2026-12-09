@@ -10,6 +10,10 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+### Fixed
+- Connecting a subdomain (for example blog.example.com) to Cloudflare now
+  finds the parent zone instead of failing with "no Cloudflare zone found".
+
 ## [1.3.70] - 2026-12-08
 
 ### Added
