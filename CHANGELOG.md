@@ -10,6 +10,8 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+## [1.3.70] - 2026-12-08
+
 ### Added
 - Staging preview hosts get one wildcard certificate: Owner > Hostname SSL
   now has a "Staging preview hosts" section to set the staging hostname and
@@ -18,7 +20,6 @@ page — the installer checks every download against them.
   deployed to every staging/dev environment, new environments get https
   preview addresses, and it renews automatically.
 
-### Added
 - The panel is an installable web app: add it to a phone's home screen or
   install it from the browser; it opens standalone, keeps its hashed
   bundles cached and shows the white-label name and icon of the host.
@@ -31,7 +32,10 @@ page — the installer checks every download against them.
 - A rate limit or a restarting backend during page load no longer logs
   the user out; only a rejected session does. The per-IP API limit is
   raised from 100 to 300 requests a minute.
-- Dependency: `klauspost/compress` updated past GHSA-259r-337f-4rfw.
+- The Google Fonts stylesheet was blocked by the panel's own Content
+  Security Policy on every production load; it is removed, so the panel
+  makes no third-party calls and works offline.
+- Dependency: `klauspost/compress` updated to 1.20.5 (GHSA-259r-337f-4rfw).
 - A domain's wildcard certificate (DNS-01) ran certbot inside the panel
   process and could not succeed on a real server; it now goes through the
   privileged worker.
