@@ -10,6 +10,11 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+### Fixed
+- The Security Advisor and the vulnerability scan no longer report
+  "brute-force protection" as missing on a fresh install: fail2ban runs
+  beside ImunifyAV from the installer, and a running fail2ban now counts.
+
 ## [1.3.71] - 2026-12-09
 
 ### Fixed
