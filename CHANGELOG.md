@@ -10,6 +10,8 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+## [1.3.73] - 2026-12-30
+
 ### Fixed
 - The local mail server's Roundcube maintenance jobs (session and
   database cleanup) failed on every run because they used the newest
