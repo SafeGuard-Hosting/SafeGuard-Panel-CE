@@ -10,6 +10,8 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+## [1.3.72] - 2026-12-30
+
 ### Fixed
 - The Security Advisor and the vulnerability scan no longer report
   "brute-force protection" as missing on a fresh install: fail2ban runs
