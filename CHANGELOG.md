@@ -10,6 +10,14 @@ page — the installer checks every download against them.
 
 ## [Unreleased]
 
+### Fixed
+- The local mail server's Roundcube maintenance jobs (session and
+  database cleanup) failed on every run because they used the newest
+  installed PHP, whose built-in array_first() clashes with the one
+  Roundcube 1.6 defines. They now run on the same PHP 8.3 as the webmail,
+  on new and existing servers; the Security Advisor no longer reports
+  failed system services because of them.
+
 ## [1.3.72] - 2026-12-30
 
 ### Fixed
